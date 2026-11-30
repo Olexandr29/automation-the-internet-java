@@ -63,7 +63,23 @@ public class DynamicControlsTest extends BaseTest {
         assertEquals(dynamicControlsPage.isCorrectTextDisplayed(DynamicControlsData.MESSAGE_AFTER_ADD), true, String.format("The text '%s' should be displayed", DynamicControlsData.MESSAGE_AFTER_ADD));
     }
 
-    @Test
+    private void verificationAfterEnableButtonClick() {
+        assertEquals(dynamicControlsPage.isWaitTextAndLoadIndicatorDisplayed(DynamicControlsData.LOADING_TEXT), true, String.format("The text '%s' and indeterminate progress bar should be displayed", DynamicControlsData.LOADING_TEXT));
+        dynamicControlsPage.waitUntilInputFieldClickable();
+        assertEquals(dynamicControlsPage.isInputEnabled(), true, "The state of the input field should became enabled");
+        assertEquals(dynamicControlsPage.isButtonTitleChangedFromEnableToDisable(DynamicControlsData.DISABLE_BUTTON_TITLE), true,  String.format("The button title '%s' should changed to '%s'", DynamicControlsData.ENABLE_BUTTON_TITLE, DynamicControlsData.DISABLE_BUTTON_TITLE));
+        assertEquals(dynamicControlsPage.isCorrectTextDisplayed(DynamicControlsData.MESSAGE_AFTER_ENABLE), true, String.format("The text '%s' should be displayed", DynamicControlsData.MESSAGE_AFTER_ENABLE));
+    }
+
+    private void verificationAfterDisableButtonClick() {
+        assertEquals(dynamicControlsPage.isWaitTextAndLoadIndicatorDisplayed(DynamicControlsData.LOADING_TEXT), true, String.format("The text '%s' and indeterminate progress bar should be displayed", DynamicControlsData.LOADING_TEXT));
+        dynamicControlsPage.waitUntilInputFieldIsNotClickable();
+        assertEquals(dynamicControlsPage.isInputEnabled(), false, "The state of the input field should became disabled");
+        assertEquals(dynamicControlsPage.isButtonTitleChangedFromDisableToEnable(DynamicControlsData.ENABLE_BUTTON_TITLE), true, String.format("The button title '%s' should be changed to '%s'", DynamicControlsData.DISABLE_BUTTON_TITLE, DynamicControlsData.ENABLE_BUTTON_TITLE));
+        assertEquals(dynamicControlsPage.isCorrectTextDisplayed(DynamicControlsData.MESSAGE_AFTER_DISABLE), true, String.format("The text '%s' should be displayed", DynamicControlsData.MESSAGE_AFTER_DISABLE));
+    }
+
+        @Test
     public void TC40RemoveAndAddCheckbox() {
         Allure.step("Observe the Checkbox initial state");
         assertEquals(dynamicControlsPage.isCheckboxChecked(), false, "The initial state of the checkbox should be unchecked");
@@ -105,24 +121,15 @@ public class DynamicControlsTest extends BaseTest {
     public void TC42EnableAndDisableInputField() {
         Allure.step("Observe the Input field initial state");
         assertEquals(dynamicControlsPage.isInputEnabled(), DynamicControlsData.INPUT_INITIALLY_ENABLED, "The initial state of the input field should be disabled.");
-        dynamicControlsPage.clickOnEnableButton();
-        assertEquals(dynamicControlsPage.isWaitTextAndLoadIndicatorDisplayed(DynamicControlsData.LOADING_TEXT), true, String.format("The text '%s' and indeterminate progress bar should be displayed", DynamicControlsData.LOADING_TEXT));
-        dynamicControlsPage.waitUntilInputFieldClickable();
-        assertEquals(dynamicControlsPage.isInputEnabled(), true, "The state of the input field should became enabled");
-        assertEquals(dynamicControlsPage.isButtonTitleChangedFromEnableToDisable(DynamicControlsData.DISABLE_BUTTON_TITLE), true,  String.format("The button title '%s' should changed to '%s'", DynamicControlsData.ENABLE_BUTTON_TITLE, DynamicControlsData.DISABLE_BUTTON_TITLE));
-        assertEquals(dynamicControlsPage.isCorrectTextDisplayed(DynamicControlsData.MESSAGE_AFTER_ENABLE), true, String.format("The text '%s' should be displayed", DynamicControlsData.MESSAGE_AFTER_ENABLE));
 
+        dynamicControlsPage.clickOnEnableButton();
+        verificationAfterEnableButtonClick();
         dynamicControlsPage.enterValueIntoInputField(DynamicControlsData.INPUT_TEXT_MIXED_CASE);
         assertEquals(dynamicControlsPage.getEnteredValueOfInputField(), DynamicControlsData.INPUT_TEXT_MIXED_CASE, String.format("The entered text '%s' should displayed into the input field", DynamicControlsData.INPUT_TEXT_MIXED_CASE));
 
         dynamicControlsPage.clickOnDisableButton();
-        assertEquals(dynamicControlsPage.isWaitTextAndLoadIndicatorDisplayed(DynamicControlsData.LOADING_TEXT), true, String.format("The text '%s' and indeterminate progress bar should be displayed", DynamicControlsData.LOADING_TEXT));
-        dynamicControlsPage.waitUntilInputFieldIsNotClickable();
-        assertEquals(dynamicControlsPage.isInputEnabled(), false, "The state of the input field should became disabled");
-
+        verificationAfterDisableButtonClick();
         assertEquals(dynamicControlsPage.getEnteredValueOfInputField(), DynamicControlsData.INPUT_TEXT_MIXED_CASE, String.format("The entered text '%s' should displayed into the input field", DynamicControlsData.INPUT_TEXT_MIXED_CASE));
-        assertEquals(dynamicControlsPage.isButtonTitleChangedFromDisableToEnable(DynamicControlsData.ENABLE_BUTTON_TITLE), true, String.format("The button title '%s' should be changed to '%s'", DynamicControlsData.DISABLE_BUTTON_TITLE, DynamicControlsData.ENABLE_BUTTON_TITLE));
-        assertEquals(dynamicControlsPage.isCorrectTextDisplayed(DynamicControlsData.MESSAGE_AFTER_DISABLE), true, String.format("The text '%s' should be displayed", DynamicControlsData.MESSAGE_AFTER_DISABLE));
     }
 
 
