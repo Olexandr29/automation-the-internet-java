@@ -20,6 +20,7 @@ public class DynamicControlsPage extends BasePage {
     private final By inputSubheaderLocator = By.xpath("//h4[text()='Enable/disable']");
     private final By inputLocator = By.xpath("//input[@type='text']");
     private final By enableBtnLocator = By.xpath("//button[text()='Enable']");
+    private final By disableBtnLocator = By.xpath("//button[text()='Disable']");
     private final By footerLocator = By.xpath("//div[@style='text-align: center;']");
     private final By seleniumLinkLocator = By.linkText("Elemental Selenium");
     private final By sauceLabsLinkLocator = By.linkText("Sauce Labs");
@@ -106,7 +107,6 @@ public class DynamicControlsPage extends BasePage {
 
     public boolean waitUntilCheckboxAbsent() {
         return wait.until(ExpectedConditions.invisibilityOfElementLocated(checkboxInputTypeLocator));
-//        checkboxTitleLocator
     }
 
     public WebElement waitUntilAddButtonPresent() {
@@ -142,6 +142,53 @@ public class DynamicControlsPage extends BasePage {
         return amountOfTitles;
     }
 
+    public boolean isInputEnabled() {
+        WebElement inputField = find(inputLocator);
+        return inputField.isEnabled();
+    }
+
+    public WebElement waitUntilInputFieldClickable() {
+        return wait.until(ExpectedConditions.elementToBeClickable(inputLocator));
+    }
+
+    public boolean waitUntilInputFieldIsNotClickable() {
+        return wait.until(ExpectedConditions.not(ExpectedConditions.elementToBeClickable(inputLocator)));
+    }
+
+    public void clickOnEnableButton() {
+        clickElement(enableBtnLocator, "Enable button");
+    }
+
+    public WebElement waitUntilDisableButtonPresent() {
+        return wait.until(ExpectedConditions.elementToBeClickable(disableBtnLocator));
+    }
+
+    public boolean isButtonTitleChangedFromEnableToDisable(String expectedButtonTitle) {
+        waitUntilDisableButtonPresent();
+        return isCorrectElementDisplayed(disableBtnLocator, expectedButtonTitle);
+    }
+
+    public void enterValueIntoInputField(String value) {
+        type(inputLocator, value, "Input field");
+    }
+
+    public String getEnteredValueOfInputField() {
+        WebElement inputField = find(inputLocator);
+        return inputField.getAttribute("value");
+    }
+
+    public void clickOnDisableButton() {
+        clickElement(disableBtnLocator, "Disable button");
+    }
+
+    public WebElement waitUntilEnableButtonPresent() {
+        return wait.until(ExpectedConditions.elementToBeClickable(enableBtnLocator));
+    }
+
+    public boolean isButtonTitleChangedFromDisableToEnable(String expectedButtonTitle) {
+        waitUntilEnableButtonPresent();
+        return isCorrectElementDisplayed(enableBtnLocator, expectedButtonTitle);
+    }
 
 
 

@@ -18,9 +18,17 @@ public class DynamicControlsData {
         ADD_BUTTON_TITLE = "Add",
         INPUT_SUBHEADER = "Enable/disable",
         ENABLE_BUTTON_TITLE = "Enable",
+        DISABLE_BUTTON_TITLE = "Disable",
+        MESSAGE_AFTER_ENABLE = "It's enabled!",
+        MESSAGE_AFTER_DISABLE = "It's disabled!",
         FOOTER = "Powered by Elemental Selenium and Sauce Labs",
         SELENIUM_LINK_TITLE = "Elemental Selenium",
         SAUCE_LABS_LINK_TITLE = "Sauce Labs",
-        LOADING_TEXT = "Wait for it...";
+        LOADING_TEXT = "Wait for it...",
+        INPUT_TEXT_MIXED_CASE = "Hello";
+
+    public static final boolean
+            INPUT_INITIALLY_ENABLED = false;
+
 
 }
