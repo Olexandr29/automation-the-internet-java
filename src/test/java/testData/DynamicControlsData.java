@@ -28,7 +28,8 @@ public class DynamicControlsData {
         INPUT_TEXT_MIXED_CASE = "Hello";
 
     public static final boolean
-            INPUT_INITIALLY_ENABLED = false;
+            IS_CHECKBOX_INITIALLY_CHECKED = false,
+            IS_INPUT_INITIALLY_ENABLED = false;
 
 
 }

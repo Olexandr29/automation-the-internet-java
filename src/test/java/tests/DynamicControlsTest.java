@@ -41,7 +41,7 @@ public class DynamicControlsTest extends BaseTest {
     @Test
     public void TC39VerifyCheckboxInitialStateAndChanges() {
         Allure.step("Observe the Checkbox initial state");
-        assertEquals(dynamicControlsPage.isCheckboxChecked(), false, "The initial state of the checkbox should be unchecked");
+        assertEquals(dynamicControlsPage.isCheckboxChecked(), DynamicControlsData.IS_CHECKBOX_INITIALLY_CHECKED, "The initial state of the checkbox should be unchecked");
         dynamicControlsPage.changeCheckboxState();
         assertEquals(dynamicControlsPage.isCheckboxChecked(), true, "The checkbox should be checked after first click");
         dynamicControlsPage.changeCheckboxState();
@@ -82,7 +82,7 @@ public class DynamicControlsTest extends BaseTest {
         @Test
     public void TC40RemoveAndAddCheckbox() {
         Allure.step("Observe the Checkbox initial state");
-        assertEquals(dynamicControlsPage.isCheckboxChecked(), false, "The initial state of the checkbox should be unchecked");
+        assertEquals(dynamicControlsPage.isCheckboxChecked(), DynamicControlsData.IS_CHECKBOX_INITIALLY_CHECKED, "The initial state of the checkbox should be unchecked");
         dynamicControlsPage.clickOnRemoveButton();
         verificationAfterRemoveBtnClick();
         dynamicControlsPage.clickOnAddButton();
@@ -92,7 +92,7 @@ public class DynamicControlsTest extends BaseTest {
     @Test
     public void TC41RemoveAndAddCheckedCheckbox() {
         Allure.step("Observe the Checkbox initial state");
-        assertEquals(dynamicControlsPage.isCheckboxChecked(), false, "The initial state of the checkbox should be unchecked");
+        assertEquals(dynamicControlsPage.isCheckboxChecked(), DynamicControlsData.IS_CHECKBOX_INITIALLY_CHECKED, "The initial state of the checkbox should be unchecked");
         dynamicControlsPage.changeCheckboxState();
         assertEquals(dynamicControlsPage.isCheckboxChecked(), true, "The checkbox should became checked");
         dynamicControlsPage.clickOnRemoveButton();
@@ -120,7 +120,7 @@ public class DynamicControlsTest extends BaseTest {
     @Test
     public void TC42EnableAndDisableInputField() {
         Allure.step("Observe the Input field initial state");
-        assertEquals(dynamicControlsPage.isInputEnabled(), DynamicControlsData.INPUT_INITIALLY_ENABLED, "The initial state of the input field should be disabled.");
+        assertEquals(dynamicControlsPage.isInputEnabled(), DynamicControlsData.IS_INPUT_INITIALLY_ENABLED, "The initial state of the input field should be disabled.");
 
         dynamicControlsPage.clickOnEnableButton();
         verificationAfterEnableButtonClick();
@@ -130,6 +130,35 @@ public class DynamicControlsTest extends BaseTest {
         dynamicControlsPage.clickOnDisableButton();
         verificationAfterDisableButtonClick();
         assertEquals(dynamicControlsPage.getEnteredValueOfInputField(), DynamicControlsData.INPUT_TEXT_MIXED_CASE, String.format("The entered text '%s' should displayed into the input field", DynamicControlsData.INPUT_TEXT_MIXED_CASE));
+    }
+
+    @Test
+    public void TC43VerifyCheckboxSectionStateAfterRefresh() {
+        dynamicControlsPage.clickOnRemoveButton();
+        verificationAfterRemoveBtnClick();
+
+        dynamicControlsPage.refreshPage();
+        assertEquals(dynamicControlsPage.isCheckboxWithTitleDisplayed(DynamicControlsData.CHECKBOX_TITLE), true, "The checkbox should be displayed");
+        assertEquals(dynamicControlsPage.isCheckboxChecked(), DynamicControlsData.IS_CHECKBOX_INITIALLY_CHECKED, "The initial state of the checkbox should be unchecked");
+        assertEquals(dynamicControlsPage.isRemoveButtonDisplayed(DynamicControlsData.REMOVE_BUTTON_TITLE), true,  String.format("The button title '%s' should be displayed", DynamicControlsData.REMOVE_BUTTON_TITLE));
+
+        dynamicControlsPage.changeCheckboxState();
+        assertEquals(dynamicControlsPage.isCheckboxChecked(), true, "The checkbox state should became checked");
+
+        dynamicControlsPage.clickOnRemoveButton();
+        verificationAfterRemoveBtnClick();
+
+        dynamicControlsPage.clickOnAddButton();
+        verificationAfterAddBtnClick();
+
+        dynamicControlsPage.refreshPage();
+        assertEquals(dynamicControlsPage.isCheckboxWithTitleDisplayed(DynamicControlsData.CHECKBOX_TITLE), true, "The checkbox should be displayed");
+        assertEquals(dynamicControlsPage.isCheckboxChecked(), DynamicControlsData.IS_CHECKBOX_INITIALLY_CHECKED, "The initial state of the checkbox should be unchecked");
+        assertEquals(dynamicControlsPage.isRemoveButtonDisplayed(DynamicControlsData.REMOVE_BUTTON_TITLE), true,  String.format("The button title '%s' should be displayed", DynamicControlsData.REMOVE_BUTTON_TITLE));
+
+
+
+
     }
 
 
