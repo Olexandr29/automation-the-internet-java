@@ -155,10 +155,29 @@ public class DynamicControlsTest extends BaseTest {
         assertEquals(dynamicControlsPage.isCheckboxWithTitleDisplayed(DynamicControlsData.CHECKBOX_TITLE), true, "The checkbox should be displayed");
         assertEquals(dynamicControlsPage.isCheckboxChecked(), DynamicControlsData.IS_CHECKBOX_INITIALLY_CHECKED, "The initial state of the checkbox should be unchecked");
         assertEquals(dynamicControlsPage.isRemoveButtonDisplayed(DynamicControlsData.REMOVE_BUTTON_TITLE), true,  String.format("The button title '%s' should be displayed", DynamicControlsData.REMOVE_BUTTON_TITLE));
+    }
 
+    @Test
+    public void TC44VerifyInputFieldSectionStateAfterRefresh() {
+        dynamicControlsPage.clickOnEnableButton();
+        verificationAfterEnableButtonClick();
 
+        dynamicControlsPage.refreshPage();
+        assertEquals(dynamicControlsPage.isInputEnabled(), DynamicControlsData.IS_INPUT_INITIALLY_ENABLED, "The initial state of the input field should be disabled.");
+        assertEquals(dynamicControlsPage.isEnableButtonDisplayed(DynamicControlsData.ENABLE_BUTTON_TITLE), true, String.format("The button '%s' should be displayed", DynamicControlsData.ENABLE_BUTTON_TITLE));
 
+        dynamicControlsPage.clickOnEnableButton();
+        verificationAfterEnableButtonClick();
+        dynamicControlsPage.enterValueIntoInputField(DynamicControlsData.INPUT_TEXT_ALPHANUMERIC_SPECIAL_CHARS);
+        assertEquals(dynamicControlsPage.getEnteredValueOfInputField(), DynamicControlsData.INPUT_TEXT_ALPHANUMERIC_SPECIAL_CHARS, String.format("The entered text '%s' should be displayed into the input field", DynamicControlsData.INPUT_TEXT_ALPHANUMERIC_SPECIAL_CHARS));
 
+        dynamicControlsPage.clickOnDisableButton();
+        verificationAfterDisableButtonClick();
+        assertEquals(dynamicControlsPage.getEnteredValueOfInputField(), DynamicControlsData.INPUT_TEXT_ALPHANUMERIC_SPECIAL_CHARS, String.format("The entered text '%s' should be displayed into the input field", DynamicControlsData.INPUT_TEXT_ALPHANUMERIC_SPECIAL_CHARS));
+
+        dynamicControlsPage.refreshPage();
+        assertEquals(dynamicControlsPage.isInputEnabled(), DynamicControlsData.IS_INPUT_INITIALLY_ENABLED, "The initial state of the input field should be disabled.");
+        assertEquals(dynamicControlsPage.isEnableButtonDisplayed(DynamicControlsData.ENABLE_BUTTON_TITLE), true, String.format("The button '%s' should be displayed", DynamicControlsData.ENABLE_BUTTON_TITLE));
     }
 
 
