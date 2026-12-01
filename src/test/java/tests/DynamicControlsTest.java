@@ -99,17 +99,14 @@ public class DynamicControlsTest extends BaseTest {
         verificationAfterRemoveBtnClick();
         dynamicControlsPage.clickOnAddButton();
         verificationAfterAddBtnClick();
-            logger.info("Step 5");
         dynamicControlsPage.changeCheckboxState();
         assertEquals(dynamicControlsPage.isCheckboxChecked(), true, "The checkbox should became checked");
         dynamicControlsPage.clickOnRemoveButton();
         verificationAfterRemoveBtnClick();
         assertEquals(dynamicControlsPage.isCorrectTextDisplayedAfterRemoveCheckbox(DynamicControlsData.CHECKBOX_TITLE), true, String.format("The text '%s' should be displayed at the page", DynamicControlsData.CHECKBOX_TITLE));
-            logger.info("Step 6");
-            dynamicControlsPage.clickOnAddButton();
+        dynamicControlsPage.clickOnAddButton();
         verificationAfterAddBtnClick();
         assertEquals(dynamicControlsPage.isCorrectTextDisplayedAfterRemoveCheckbox(DynamicControlsData.CHECKBOX_TITLE), true, String.format("The text '%s' should be displayed at the page", DynamicControlsData.CHECKBOX_TITLE));
-            logger.info("Step 7");
         dynamicControlsPage.changeCheckboxState();
         assertEquals(dynamicControlsPage.isCheckboxChecked(), true, "The checkbox should became checked");
         dynamicControlsPage.clickOnRemoveButton();
@@ -121,12 +118,10 @@ public class DynamicControlsTest extends BaseTest {
     public void TC42EnableAndDisableInputField() {
         Allure.step("Observe the Input field initial state");
         assertEquals(dynamicControlsPage.isInputEnabled(), DynamicControlsData.IS_INPUT_INITIALLY_ENABLED, "The initial state of the input field should be disabled.");
-
         dynamicControlsPage.clickOnEnableButton();
         verificationAfterEnableButtonClick();
         dynamicControlsPage.enterValueIntoInputField(DynamicControlsData.INPUT_TEXT_MIXED_CASE);
         assertEquals(dynamicControlsPage.getEnteredValueOfInputField(), DynamicControlsData.INPUT_TEXT_MIXED_CASE, String.format("The entered text '%s' should displayed into the input field", DynamicControlsData.INPUT_TEXT_MIXED_CASE));
-
         dynamicControlsPage.clickOnDisableButton();
         verificationAfterDisableButtonClick();
         assertEquals(dynamicControlsPage.getEnteredValueOfInputField(), DynamicControlsData.INPUT_TEXT_MIXED_CASE, String.format("The entered text '%s' should displayed into the input field", DynamicControlsData.INPUT_TEXT_MIXED_CASE));
@@ -136,21 +131,16 @@ public class DynamicControlsTest extends BaseTest {
     public void TC43VerifyCheckboxSectionStateAfterRefresh() {
         dynamicControlsPage.clickOnRemoveButton();
         verificationAfterRemoveBtnClick();
-
         dynamicControlsPage.refreshPage();
         assertEquals(dynamicControlsPage.isCheckboxWithTitleDisplayed(DynamicControlsData.CHECKBOX_TITLE), true, "The checkbox should be displayed");
         assertEquals(dynamicControlsPage.isCheckboxChecked(), DynamicControlsData.IS_CHECKBOX_INITIALLY_CHECKED, "The initial state of the checkbox should be unchecked");
         assertEquals(dynamicControlsPage.isRemoveBtnDisplayed(DynamicControlsData.REMOVE_BUTTON_TITLE), true,  String.format("The button title '%s' should be displayed", DynamicControlsData.REMOVE_BUTTON_TITLE));
-
         dynamicControlsPage.changeCheckboxState();
         assertEquals(dynamicControlsPage.isCheckboxChecked(), true, "The checkbox state should became checked");
-
         dynamicControlsPage.clickOnRemoveButton();
         verificationAfterRemoveBtnClick();
-
         dynamicControlsPage.clickOnAddButton();
         verificationAfterAddBtnClick();
-
         dynamicControlsPage.refreshPage();
         assertEquals(dynamicControlsPage.isCheckboxWithTitleDisplayed(DynamicControlsData.CHECKBOX_TITLE), true, "The checkbox should be displayed");
         assertEquals(dynamicControlsPage.isCheckboxChecked(), DynamicControlsData.IS_CHECKBOX_INITIALLY_CHECKED, "The initial state of the checkbox should be unchecked");
@@ -161,20 +151,16 @@ public class DynamicControlsTest extends BaseTest {
     public void TC44VerifyInputFieldSectionStateAfterRefresh() {
         dynamicControlsPage.clickOnEnableButton();
         verificationAfterEnableButtonClick();
-
         dynamicControlsPage.refreshPage();
         assertEquals(dynamicControlsPage.isInputEnabled(), DynamicControlsData.IS_INPUT_INITIALLY_ENABLED, "The initial state of the input field should be disabled.");
         assertEquals(dynamicControlsPage.isEnableBtnDisplayed(DynamicControlsData.ENABLE_BUTTON_TITLE), true, String.format("The button '%s' should be displayed", DynamicControlsData.ENABLE_BUTTON_TITLE));
-
         dynamicControlsPage.clickOnEnableButton();
         verificationAfterEnableButtonClick();
         dynamicControlsPage.enterValueIntoInputField(DynamicControlsData.INPUT_TEXT_ALPHANUMERIC_SPECIAL_CHARS);
         assertEquals(dynamicControlsPage.getEnteredValueOfInputField(), DynamicControlsData.INPUT_TEXT_ALPHANUMERIC_SPECIAL_CHARS, String.format("The entered text '%s' should be displayed into the input field", DynamicControlsData.INPUT_TEXT_ALPHANUMERIC_SPECIAL_CHARS));
-
         dynamicControlsPage.clickOnDisableButton();
         verificationAfterDisableButtonClick();
         assertEquals(dynamicControlsPage.getEnteredValueOfInputField(), DynamicControlsData.INPUT_TEXT_ALPHANUMERIC_SPECIAL_CHARS, String.format("The entered text '%s' should be displayed into the input field", DynamicControlsData.INPUT_TEXT_ALPHANUMERIC_SPECIAL_CHARS));
-
         dynamicControlsPage.refreshPage();
         assertEquals(dynamicControlsPage.isInputEnabled(), DynamicControlsData.IS_INPUT_INITIALLY_ENABLED, "The initial state of the input field should be disabled.");
         assertEquals(dynamicControlsPage.isEnableBtnDisplayed(DynamicControlsData.ENABLE_BUTTON_TITLE), true, String.format("The button '%s' should be displayed", DynamicControlsData.ENABLE_BUTTON_TITLE));
@@ -194,17 +180,14 @@ public class DynamicControlsTest extends BaseTest {
         assertEquals(dynamicControlsPage.isAddBtnFocused(), true,  String.format("The %s button should be focused", DynamicControlsData.ADD_BUTTON_TITLE));
         dynamicControlsPage.pressEnterOnAddBtn();
         verificationAfterAddBtnClick();
-        logger.info("Step 7");
         dynamicControlsPage.focusCheckbox();
         assertEquals(dynamicControlsPage.isCheckboxFocused(), true, "The checkbox should be focused");
         dynamicControlsPage.pressSpaceOnCheckbox();
         assertEquals(dynamicControlsPage.isCheckboxChecked(), true, "The Checkbox should be checked");
-        logger.info("Step 8");
         dynamicControlsPage.focusRemoveBtn();
         assertEquals(dynamicControlsPage.isRemoveBtnFocused(), true,  String.format("The %s button should be focused", DynamicControlsData.REMOVE_BUTTON_TITLE));
         dynamicControlsPage.pressEnterOnRemoveBtn();
         verificationAfterRemoveBtnClick();
-        logger.info("Step 9");
         dynamicControlsPage.focusAddBtn();
         assertEquals(dynamicControlsPage.isAddBtnFocused(), true,  String.format("The %s button should be focused", DynamicControlsData.ADD_BUTTON_TITLE));
         dynamicControlsPage.pressEnterOnAddBtn();
