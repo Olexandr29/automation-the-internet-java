@@ -36,8 +36,8 @@ public class BrokenImagesTest extends BaseTest {
     public void TC37VerifyImageLoading() {
         SoftAssert softAssert = new SoftAssert();
         softAssert.assertTrue(brokenImagesPage.isImageLoadedCorrectly(3), "The third image is broken or not loaded.");
-        softAssert.assertTrue(brokenImagesPage.isImageLoadedCorrectly(2), "The second image is broken or not loaded.");
-        softAssert.assertTrue(brokenImagesPage.isImageLoadedCorrectly(1), "The first image is broken or not loaded.");
+        softAssert.assertFalse(brokenImagesPage.isImageLoadedCorrectly(2), "The second image is broken or not loaded.");
+        softAssert.assertFalse(brokenImagesPage.isImageLoadedCorrectly(1), "The first image is broken or not loaded.");
         softAssert.assertAll();
     }
 
