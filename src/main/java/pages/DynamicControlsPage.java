@@ -52,6 +52,10 @@ public class DynamicControlsPage extends BasePage {
         return isCorrectElementDisplayed(removeBtnLocator, "Remove button", expectedButtonTitle);
                 }
 
+    public boolean isRemoveBtnDisplayed(String expectedButtonTitle) {
+        return isCorrectElementDisplayed(removeBtnLocator, expectedButtonTitle);
+    }
+
     public boolean isCorrectInputSubheaderDisplayed(String expectedSubheader) {
         return isCorrectElementDisplayed(inputSubheaderLocator, "Input subheader", expectedSubheader);
     }
@@ -62,6 +66,10 @@ public class DynamicControlsPage extends BasePage {
 
     public boolean isEnableButtonDisplayed(String expectedButtonTitle) {
         return isCorrectElementDisplayed(enableBtnLocator, "Enable button", expectedButtonTitle);
+    }
+
+    public boolean isEnableBtnDisplayed(String expectedButtonTitle) {
+        return isCorrectElementDisplayed(enableBtnLocator, expectedButtonTitle);
     }
 
     public boolean isCorrectFooterDisplayed(String expectedFooter) {
