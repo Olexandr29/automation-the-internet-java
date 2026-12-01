@@ -26,7 +26,8 @@ public class DynamicControlsData {
         SAUCE_LABS_LINK_TITLE = "Sauce Labs",
         LOADING_TEXT = "Wait for it...",
         INPUT_TEXT_MIXED_CASE = "Hello",
-        INPUT_TEXT_ALPHANUMERIC_SPECIAL_CHARS = "Input123$";
+        INPUT_TEXT_ALPHANUMERIC_SPECIAL_CHARS = "Input123$",
+        INPUT_TEXT_SPECIAL_CHAR_AT_START = "$And40";
 
     public static final boolean
             IS_CHECKBOX_INITIALLY_CHECKED = false,

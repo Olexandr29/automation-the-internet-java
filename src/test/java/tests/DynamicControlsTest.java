@@ -180,5 +180,52 @@ public class DynamicControlsTest extends BaseTest {
         assertEquals(dynamicControlsPage.isEnableButtonDisplayed(DynamicControlsData.ENABLE_BUTTON_TITLE), true, String.format("The button '%s' should be displayed", DynamicControlsData.ENABLE_BUTTON_TITLE));
     }
 
+    @Test
+    public void TC45NavigateSelectAndChangeCheckboxSectionStateUsingKeyboard() {
+        dynamicControlsPage.focusCheckbox();
+        assertEquals(dynamicControlsPage.isCheckboxFocused(), true, "The checkbox should be focused");
+        dynamicControlsPage.pressSpaceOnCheckbox();
+        assertEquals(dynamicControlsPage.isCheckboxChecked(), true, "The Checkbox should be checked");
+        dynamicControlsPage.focusRemoveBtn();
+        assertEquals(dynamicControlsPage.isRemoveBtnFocused(), true,  String.format("The %s button should be focused", DynamicControlsData.REMOVE_BUTTON_TITLE));
+        dynamicControlsPage.pressEnterOnRemoveBtn();
+        verificationAfterRemoveBtnClick();
+        dynamicControlsPage.focusAddBtn();
+        assertEquals(dynamicControlsPage.isAddBtnFocused(), true,  String.format("The %s button should be focused", DynamicControlsData.ADD_BUTTON_TITLE));
+        dynamicControlsPage.pressEnterOnAddBtn();
+        verificationAfterAddBtnClick();
+        logger.info("Step 7");
+        dynamicControlsPage.focusCheckbox();
+        assertEquals(dynamicControlsPage.isCheckboxFocused(), true, "The checkbox should be focused");
+        dynamicControlsPage.pressSpaceOnCheckbox();
+        assertEquals(dynamicControlsPage.isCheckboxChecked(), true, "The Checkbox should be checked");
+        logger.info("Step 8");
+        dynamicControlsPage.focusRemoveBtn();
+        assertEquals(dynamicControlsPage.isRemoveBtnFocused(), true,  String.format("The %s button should be focused", DynamicControlsData.REMOVE_BUTTON_TITLE));
+        dynamicControlsPage.pressEnterOnRemoveBtn();
+        verificationAfterRemoveBtnClick();
+        logger.info("Step 9");
+        dynamicControlsPage.focusAddBtn();
+        assertEquals(dynamicControlsPage.isAddBtnFocused(), true,  String.format("The %s button should be focused", DynamicControlsData.ADD_BUTTON_TITLE));
+        dynamicControlsPage.pressEnterOnAddBtn();
+        verificationAfterAddBtnClick();
+    }
+
+    @Test
+    public void TC46NavigateSelectAndChangeInputFieldSectionStateUsingKeyboard() {
+        dynamicControlsPage.focusEnableBtn();
+        assertEquals(dynamicControlsPage.isAEnableBtnFocused(), true, String.format("The %s button should be focused", DynamicControlsData.ENABLE_BUTTON_TITLE));
+        dynamicControlsPage.pressEnterOnEnableBtn();
+        verificationAfterEnableButtonClick();
+        dynamicControlsPage.focusInputField();
+        assertEquals(dynamicControlsPage.isInputFieldFocused(), true, "The input field should be focused");
+        dynamicControlsPage.enterValueIntoInputField(DynamicControlsData.INPUT_TEXT_SPECIAL_CHAR_AT_START);
+        assertEquals(dynamicControlsPage.getEnteredValueOfInputField(), DynamicControlsData.INPUT_TEXT_SPECIAL_CHAR_AT_START, String.format("The entered value %s should be displayed into the input field", DynamicControlsData.INPUT_TEXT_SPECIAL_CHAR_AT_START));
+        dynamicControlsPage.focusDisableBtn();
+        assertEquals(dynamicControlsPage.isDisableBtnFocused(), true, String.format("The %s button should be focused", DynamicControlsData.DISABLE_BUTTON_TITLE));
+        dynamicControlsPage.pressEnterOnDisableBtn();
+        verificationAfterDisableButtonClick();
+    }
+
 
 }

@@ -4,7 +4,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-
+import org.openqa.selenium.Keys;
 import java.util.List;
 
 
@@ -190,7 +190,84 @@ public class DynamicControlsPage extends BasePage {
         return isCorrectElementDisplayed(enableBtnLocator, expectedButtonTitle);
     }
 
+    public void focusCheckbox() {
+        WebElement targetCheckbox = find(checkboxInputTypeLocator);
+        focusElement(targetCheckbox);
+    }
 
+    public boolean isCheckboxFocused() {
+        WebElement targetCheckbox = find(checkboxInputTypeLocator);
+        return isElementActive(targetCheckbox);
+    }
 
+    public void pressSpaceOnCheckbox() {
+        pressKey(Keys.SPACE ,checkboxInputTypeLocator, "Checkbox to check it");
+    }
+
+    public void focusRemoveBtn() {
+        WebElement removeBtn = find(removeBtnLocator);
+        focusElement(removeBtn);
+    }
+
+    public boolean isRemoveBtnFocused() {
+        WebElement removeBtn = find(removeBtnLocator);
+        return isElementActive(removeBtn);
+    }
+
+    public void pressEnterOnRemoveBtn() {
+        pressKey(Keys.ENTER ,removeBtnLocator, "Remove button to click it");
+    }
+
+    public void focusAddBtn() {
+        WebElement addBtn = find(addBtnLocator);
+        focusElement(addBtn);
+    }
+
+    public boolean isAddBtnFocused() {
+        WebElement addButton = find(addBtnLocator);
+        return isElementActive(addButton);
+    }
+
+    public void pressEnterOnAddBtn() {
+        pressKey(Keys.ENTER ,addBtnLocator, "Add button to click it");
+    }
+
+    public void focusEnableBtn() {
+        WebElement enableBtn = find(enableBtnLocator);
+        focusElement(enableBtn);
+    }
+
+    public boolean isAEnableBtnFocused() {
+        WebElement enableButton = find(enableBtnLocator);
+        return isElementActive(enableButton);
+    }
+
+    public void pressEnterOnEnableBtn() {
+        pressKey(Keys.ENTER ,enableBtnLocator, "Enable button to click it");
+    }
+
+    public void focusInputField() {
+        WebElement inputField = find(inputLocator);
+        focusElement(inputField);
+    }
+
+    public boolean isInputFieldFocused() {
+        WebElement inputField = find(inputLocator);
+        return isElementActive(inputField);
+    }
+
+    public void focusDisableBtn() {
+        WebElement disableBtn = find(disableBtnLocator);
+        focusElement(disableBtn);
+    }
+
+    public boolean isDisableBtnFocused() {
+        WebElement disableBtn = find(disableBtnLocator);
+        return isElementActive(disableBtn);
+    }
+
+    public void pressEnterOnDisableBtn() {
+        pressKey(Keys.ENTER ,disableBtnLocator, "Disable button to click it");
+    }
 
 }

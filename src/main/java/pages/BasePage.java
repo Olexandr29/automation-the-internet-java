@@ -70,7 +70,7 @@ public abstract class BasePage {
     }
 
     protected void type(By locator, String text, String elementName) {
-        String description = String.format("Enter value into: '%s'", elementName);
+        String description = String.format("Enter value into the %s", elementName);
         step(description, () -> {
             WebElement element = this.find(locator);
             element.clear();
@@ -144,6 +144,13 @@ public abstract class BasePage {
         String description = String.format("Pressing '" + key.name() + "' key on element: " + locator);
         step(description, () -> {
         find(locator).sendKeys(key);
+        });
+    }
+
+    public void pressKey(Keys key, By locator, String webElementName) {
+        String description = String.format("Pressing " + key.name() + " key on " + webElementName);
+        step(description, () -> {
+            find(locator).sendKeys(key);
         });
     }
 
