@@ -1,4 +1,5 @@
 package testData;
+import config.Config;
 
 public class DynamicControlsData {
 
@@ -7,7 +8,7 @@ public class DynamicControlsData {
     }
 
     public static final String
-        DYNAMIC_CONTROLS_URL = "https://the-internet.herokuapp.com/dynamic_controls",
+        DYNAMIC_CONTROLS_URL = Config.BASE_URL + "dynamic_controls",
         HEADER = "Dynamic Controls",
         PARAGRAPH = "This example demonstrates when elements (e.g., checkbox, input field, etc.) are changed asynchronously.",
         CHECKBOX_SUBHEADER = "Remove/add",
@@ -32,6 +33,5 @@ public class DynamicControlsData {
     public static final boolean
             IS_CHECKBOX_INITIALLY_CHECKED = false,
             IS_INPUT_INITIALLY_ENABLED = false;
-
 
 }

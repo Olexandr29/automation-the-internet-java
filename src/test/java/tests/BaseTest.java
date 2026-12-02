@@ -8,12 +8,11 @@ import org.slf4j.LoggerFactory;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import pages.HomePage;
+import config.Config;
 
 import java.lang.reflect.Method;
 
 public class BaseTest {
-    protected static final String URL_HOME_PAGE = "https://the-internet.herokuapp.com/";
-
     protected HomePage homePage;
 
     protected WebDriver driver;
@@ -41,7 +40,7 @@ public class BaseTest {
             options.addArguments("--disable-dev-shm-usage");
         }
         driver = new ChromeDriver(options);
-        driver.get(URL_HOME_PAGE);
+        driver.get(Config.BASE_URL);
         homePage = new HomePage(driver);
     }
 

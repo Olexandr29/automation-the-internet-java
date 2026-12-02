@@ -1,4 +1,5 @@
 package testData;
+import config.Config;
 
 public class BrokenImagesData {
 
@@ -7,14 +8,13 @@ public class BrokenImagesData {
     }
 
     public static final String
-        BROKEN_IMAGES_URL = "https://the-internet.herokuapp.com/broken_images",
+        BROKEN_IMAGES_URL = Config.BASE_URL + "broken_images",
         HEADER = "Broken Images",
         FOOTER = "Powered by Elemental Selenium",
         LINK = "Elemental Selenium";
 
 
     public static final int
-    IMAGES_AMOUNT = 3;
-
+        IMAGES_AMOUNT = 3;
 
 }
