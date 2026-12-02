@@ -7,7 +7,7 @@ import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 import pages.DropdownPage;
 import testData.DropdownData;
-
+import config.Config;
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertTrue;
 
@@ -116,7 +116,7 @@ public class DropdownTest extends BaseTest {
         dropdownPage.selectSpecificOption(DropdownData.OPTION_2);
         assertEquals(dropdownPage.getSelectedDropdownText(), DropdownData.OPTION_2, String.format("The %s should be selected", DropdownData.OPTION_2));
         dropdownPage.navigateBack();
-        assertEquals(driver.getCurrentUrl(), URL_HOME_PAGE, "The Home page should be opened" );
+        assertEquals(driver.getCurrentUrl(), Config.BASE_URL, "The Home page should be opened" );
         assertTrue(homePage.isDropdownLinkVisible(), "The Dropdown link should be visible");
         homePage.navigateForward();
         assertEquals(driver.getCurrentUrl(), DropdownData.URL_DROPDOWN_PAGE, "The Dropdown page should be opened");
