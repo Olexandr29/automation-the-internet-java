@@ -1,4 +1,5 @@
 package testData;
+import config.Config;
 
 public class CheckboxData {
 
@@ -7,9 +8,9 @@ public class CheckboxData {
     }
 
     public static final String
-        CHECKBOX_PAGE_URL = "https://the-internet.herokuapp.com/checkboxes",
-        CHECKBOX_1 = "checkbox 1",
-        CHECKBOX_2 = "checkbox 2";
+            CHECKBOX_PAGE_URL = Config.BASE_URL +  "checkboxes",
+            CHECKBOX_1 = "checkbox 1",
+            CHECKBOX_2 = "checkbox 2";
 
     public static final boolean
             CHECKBOX_1_DEFAULT_CHECKED_STATE = false,
