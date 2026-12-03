@@ -9,9 +9,7 @@ public class BrokenImagesData {
 
     public static final String
         BROKEN_IMAGES_URL = Config.BASE_URL + "broken_images",
-        HEADER = "Broken Images",
-        FOOTER = "Powered by Elemental Selenium",
-        LINK = "Elemental Selenium";
+        HEADER = "Broken Images";
 
 
     public static final int

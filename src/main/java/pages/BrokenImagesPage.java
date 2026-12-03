@@ -1,5 +1,6 @@
 package pages;
 
+import components.FooterComponent;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
@@ -10,11 +11,16 @@ import java.util.List;
 public class BrokenImagesPage extends BasePage {
     private final By headerLocator = By.tagName("h3");
     private final By imagesLocator = By.xpath("//div[@class='example']//img");
-    private final By footerLocator = By.xpath("//div[@style]");
-    private final By linkLocator = By.linkText("Elemental Selenium");
+
+    private final FooterComponent footer;
 
     public BrokenImagesPage(WebDriver driver) {
         super(driver);
+        this.footer = new FooterComponent(driver);
+    }
+
+    public FooterComponent getFooter() {
+        return footer;
     }
 
     public boolean isBrokenImagesPageLoaded() {
@@ -35,17 +41,6 @@ public class BrokenImagesPage extends BasePage {
     public boolean isImageVisible(int imageNumber) {
         WebElement targetImage = this.findElementByNumber(imagesLocator, imageNumber);
         return isVisible(targetImage,  String.format("Image %d", imageNumber) );
-    }
-
-    public boolean isFooterVisible() {
-        WebElement footerEl = find(footerLocator);
-        String footerText = footerEl.getText();
-        logger.info("Footer text is {}", footerText );
-        return isVisible(footerLocator, "Footer");
-    }
-
-    public boolean isLinkVisible(){
-        return isVisible(linkLocator, "Footer Link");
     }
 
     public boolean isImageLoadedCorrectly(int imageNumber) {

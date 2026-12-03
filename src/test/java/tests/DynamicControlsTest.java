@@ -1,5 +1,6 @@
 package tests;
 
+import assertions.FooterAssertions;
 import io.qameta.allure.Allure;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Step;
@@ -14,6 +15,7 @@ import static org.testng.Assert.*;
 public class DynamicControlsTest extends BaseTest {
 
     private DynamicControlsPage dynamicControlsPage;
+    private final FooterAssertions footerAssertions = new FooterAssertions();
 
     @BeforeMethod(alwaysRun = true, dependsOnMethods = "setUp")
     @Step("Open the Dynamic Controls page")
@@ -33,9 +35,7 @@ public class DynamicControlsTest extends BaseTest {
         assertEquals(dynamicControlsPage.isCorrectInputSubheaderDisplayed(DynamicControlsData.INPUT_SUBHEADER), true, String.format("The correct input subheader '%s' should be displayed", DynamicControlsData.INPUT_SUBHEADER));
         assertEquals(dynamicControlsPage.isInputDisplayed(), true, "The input field should be displayed");
         assertEquals(dynamicControlsPage.isEnableButtonDisplayed(DynamicControlsData.ENABLE_BUTTON_TITLE), true, String.format("The button '%s' should be displayed", DynamicControlsData.ENABLE_BUTTON_TITLE));
-        assertEquals(dynamicControlsPage.isCorrectFooterDisplayed(DynamicControlsData.FOOTER), true, String.format("The correct header '%s' should be displayed", DynamicControlsData.FOOTER));
-        assertEquals(dynamicControlsPage.isCorrectSeleniumLinkDisplayed(DynamicControlsData.SELENIUM_LINK_TITLE), true, String.format("The correct link '%s' should be displayed", DynamicControlsData.SELENIUM_LINK_TITLE));
-        assertEquals(dynamicControlsPage.isCorrectSauceLabsLinkDisplayed(DynamicControlsData.SAUCE_LABS_LINK_TITLE), true, String.format("The correct link '%s' should be displayed",DynamicControlsData.SAUCE_LABS_LINK_TITLE));
+        footerAssertions.generalFooterAssertions(dynamicControlsPage.getFooter());
     }
 
     @Test
