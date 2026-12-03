@@ -1,5 +1,7 @@
 package tests;
 
+import assertions.FooterAssertions;
+import components.FooterComponent;
 import io.qameta.allure.Feature;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
@@ -8,11 +10,15 @@ import testData.BrokenImagesData;
 
 import static org.testng.Assert.*;
 import org.testng.asserts.SoftAssert;
+//FooterAssertions
+//FooterComponent
+
 
 @Feature("Broken Images")
 @Test(groups = {"smoke"})
 public class BrokenImagesTest extends BaseTest {
     private BrokenImagesPage brokenImagesPage;
+    private final FooterAssertions footerAssertions = new FooterAssertions();
 
     @BeforeMethod(alwaysRun = true, dependsOnMethods = "setUp")
     public void openBrokenImagesPage() {
@@ -21,15 +27,14 @@ public class BrokenImagesTest extends BaseTest {
 
     @Test
     public void TC36VerifyPageContent() {
-        assertEquals(driver.getCurrentUrl(), BrokenImagesData.BROKEN_IMAGES_URL, "The Broken Images page URL is wrong");
-        assertTrue(brokenImagesPage.isBrokenImagesPageLoaded(), "The \"Broken Images\" page is not loaded");
+        assertEquals(driver.getCurrentUrl(), BrokenImagesData.BROKEN_IMAGES_URL, String.format("The %s page URL is wrong", BrokenImagesData.HEADER));
+        assertTrue(brokenImagesPage.isBrokenImagesPageLoaded(), String.format("The %s page is not loaded", BrokenImagesData.HEADER));
         assertTrue(brokenImagesPage.isHeaderVisible(), String.format("The '%s' header is not displayed", BrokenImagesData.HEADER));
         assertEquals(brokenImagesPage.getImagesAmount(), BrokenImagesData.IMAGES_AMOUNT, String.format("the amount of Images are not %d", BrokenImagesData.IMAGES_AMOUNT));
         assertTrue(brokenImagesPage.isImageVisible(1), String.format("The Image %d is not displayed on the page", 1));
         assertTrue(brokenImagesPage.isImageVisible(2), String.format("The Image %d is not displayed on the page", 2));
         assertTrue(brokenImagesPage.isImageVisible(3), String.format("The Image %d is not displayed on the page", 3));
-        assertTrue(brokenImagesPage.isFooterVisible(), String.format("The footer text '%s' is not displayed", BrokenImagesData.FOOTER));
-        assertTrue(brokenImagesPage.isLinkVisible(), String.format("The '%s' link is not displayed", BrokenImagesData.LINK));
+        footerAssertions.generalFooterAssertions(brokenImagesPage.getFooter());
     }
 
     @Test
