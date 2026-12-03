@@ -1,5 +1,6 @@
 package pages;
 
+import components.FooterComponent;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -9,6 +10,9 @@ import java.util.List;
 
 
 public class DynamicControlsPage extends BasePage {
+
+    private final FooterComponent footer;
+
     private final By headerLocator = By.tagName("h4");
     private final By paragraphLocator = By.tagName("p");
     private final By checkboxSubheaderLocator = By.className("subheader");
@@ -21,15 +25,17 @@ public class DynamicControlsPage extends BasePage {
     private final By inputLocator = By.xpath("//input[@type='text']");
     private final By enableBtnLocator = By.xpath("//button[text()='Enable']");
     private final By disableBtnLocator = By.xpath("//button[text()='Disable']");
-    private final By footerLocator = By.xpath("//div[@style='text-align: center;']");
-    private final By seleniumLinkLocator = By.linkText("Elemental Selenium");
-    private final By sauceLabsLinkLocator = By.linkText("Sauce Labs");
     private final By waitTextLocator = By.id("loading");
     private final By loadIndicator = By.xpath("//img[@src='/img/ajax-loader.gif']");
     private final By messageLocator = By.xpath("//p[@id='message']");
 
     public DynamicControlsPage(WebDriver driver) {
         super(driver);
+        this.footer = new FooterComponent(driver);
+    }
+
+    public FooterComponent getFooter() {
+        return footer;
     }
 
     public boolean isCorrectHeaderDisplayed(String expectedHeader) {
@@ -70,18 +76,6 @@ public class DynamicControlsPage extends BasePage {
 
     public boolean isEnableBtnDisplayed(String expectedButtonTitle) {
         return isCorrectElementDisplayed(enableBtnLocator, expectedButtonTitle);
-    }
-
-    public boolean isCorrectFooterDisplayed(String expectedFooter) {
-        return isCorrectElementDisplayed(footerLocator, "Footer", expectedFooter);
-    }
-
-    public boolean isCorrectSeleniumLinkDisplayed(String expectedLink) {
-        return isCorrectElementDisplayed(seleniumLinkLocator, "Elemental Selenium link", expectedLink);
-    }
-
-    public boolean isCorrectSauceLabsLinkDisplayed(String expectedLink) {
-       return isCorrectElementDisplayed(sauceLabsLinkLocator, "Sauce Labs link", expectedLink);
     }
 
     public boolean isCheckboxChecked() {

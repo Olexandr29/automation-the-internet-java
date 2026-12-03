@@ -1,8 +1,7 @@
 package tests;
 
 import assertions.FooterAssertions;
-import components.FooterComponent;
-import io.qameta.allure.Feature;
+ import io.qameta.allure.Feature;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 import pages.BrokenImagesPage;
@@ -10,9 +9,6 @@ import testData.BrokenImagesData;
 
 import static org.testng.Assert.*;
 import org.testng.asserts.SoftAssert;
-//FooterAssertions
-//FooterComponent
-
 
 @Feature("Broken Images")
 @Test(groups = {"smoke"})
