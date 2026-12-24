@@ -1,6 +1,8 @@
 package tests;
 
 import assertions.FooterAssertions;
+import io.qameta.allure.Allure;
+import org.openqa.selenium.Alert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 import pages.JavaScriptAlertsPage;
@@ -25,6 +27,7 @@ public class JavaScriptAlertsTest extends BaseTest {
         assertEquals(driver.getCurrentUrl(), JSAlertsData.JAVASCRIPT_ALERTS_URL, "The URL is wrong");
         assertEquals(javaScriptAlertsPage.isPageLoaded(), true, "The JavaScript Alerts page should be loaded successfully and the document readyState should be complete");
         assertEquals(javaScriptAlertsPage.isCorrectHeaderDisplayed(JSAlertsData.HEADER), true, "The header is not correctly displayed");
+        Allure.step("Observe the page header consists of the link and the text");
         assertEquals(javaScriptAlertsPage.isHeaderLinkCorrect(JSAlertsData.HEADER_BEFORE_PART, BASE_URL), true, "The header link is not correct");
         assertEquals(javaScriptAlertsPage.isHeaderTextCorrect(JSAlertsData.HEADER_AFTER_PART), true, "The header text is not correct");
         assertEquals(javaScriptAlertsPage.isCorrectH3HeadingDisplayed(JSAlertsData.H3_HEADING), true, "The h3 heading is not correctly displayed");
@@ -35,5 +38,15 @@ public class JavaScriptAlertsTest extends BaseTest {
         assertEquals(javaScriptAlertsPage.isCorrectPromptButtonDisplayed(JSAlertsData.PROMPT_BUTTON), true, "The prompt button is not correctly displayed");
         assertEquals(javaScriptAlertsPage.isCorrectH4HeadingDisplayed(JSAlertsData.H4_HEADING), true, "The h4 heading is not correctly displayed");
         footerAssertions.generalFooterAssertions(javaScriptAlertsPage.getFooter());
+    }
+
+    @Test
+    public void TC48VerifyJSAlert() {
+        javaScriptAlertsPage.clickOnJavaScriptAlert();
+        javaScriptAlertsPage.waitUntilPopupOpened();
+        Alert alert = driver.switchTo().alert();
+        assertEquals(alert.getText(), JSAlertsData.POPUP_ALERT_TEXT, "The alert pop-up text is not correctly displayed");
+        alert.accept();
+        assertEquals(javaScriptAlertsPage.getResultMessage(), JSAlertsData.ALERT_RESULT_MSG, "The result message for alert is not correctly displayed");
     }
 }

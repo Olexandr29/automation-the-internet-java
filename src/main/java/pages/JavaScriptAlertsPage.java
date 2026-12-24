@@ -1,9 +1,11 @@
 package pages;
 
 import components.FooterComponent;
+import org.openqa.selenium.Alert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 import java.util.List;
 
@@ -19,7 +21,8 @@ public class JavaScriptAlertsPage extends BasePage {
             alertBtnLocator = By.xpath("//button[text()='Click for JS Alert']"),
             confirmBtnLocator = By.xpath("//button[text()='Click for JS Confirm']"),
             promptBtnLocator = By.xpath("//button[text()='Click for JS Prompt']"),
-            h4headingLocator = By.tagName("h4");
+            h4headingLocator = By.tagName("h4"),
+            resultLocator = By.id("result");
 
     public JavaScriptAlertsPage(WebDriver driver) {
         super(driver);
@@ -82,9 +85,19 @@ public class JavaScriptAlertsPage extends BasePage {
 
     public boolean isCorrectH4HeadingDisplayed(String expectedH4Heading) {
         return isCorrectElementDisplayed(h4headingLocator, "H4 Heading", expectedH4Heading);
-
     }
 
+    public void clickOnJavaScriptAlert() {
+        clickElement(alertBtnLocator, "Alert button");
+    }
+
+    public Alert waitUntilPopupOpened() {
+       return wait.until(ExpectedConditions.alertIsPresent());
+    }
+
+    public String getResultMessage() {
+        return getElementText(resultLocator);
+    }
 
 
 
