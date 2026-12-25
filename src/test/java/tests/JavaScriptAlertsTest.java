@@ -1,0 +1,89 @@
+package tests;
+
+import assertions.FooterAssertions;
+import io.qameta.allure.Allure;
+import org.openqa.selenium.Alert;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Test;
+import pages.JavaScriptAlertsPage;
+import testData.JSAlertsData;
+
+import static config.Config.BASE_URL;
+import static org.testng.Assert.*;
+
+
+public class JavaScriptAlertsTest extends BaseTest {
+
+    private JavaScriptAlertsPage javaScriptAlertsPage;
+    private final FooterAssertions footerAssertions = new FooterAssertions();
+
+    @BeforeMethod(alwaysRun = true, dependsOnMethods = "setUp")
+    public void openJavaScriptAlertPage() {
+        javaScriptAlertsPage = homePage.openJavaScriptAlertPage();
+    }
+
+    @Test
+    public void TC47VerifyJavaScriptAlertsInitialPageContent() {
+        assertEquals(driver.getCurrentUrl(), JSAlertsData.JAVASCRIPT_ALERTS_URL, "The URL is wrong");
+        assertEquals(javaScriptAlertsPage.isPageLoaded(), true, "The JavaScript Alerts page should be loaded successfully and the document readyState should be complete");
+        assertEquals(javaScriptAlertsPage.isCorrectHeaderDisplayed(JSAlertsData.HEADER), true, "The header is not correctly displayed");
+        Allure.step("Observe the page header consists of the link and the text");
+        assertEquals(javaScriptAlertsPage.isHeaderLinkCorrect(JSAlertsData.HEADER_BEFORE_PART, BASE_URL), true, "The header link is not correct");
+        assertEquals(javaScriptAlertsPage.isHeaderTextCorrect(JSAlertsData.HEADER_AFTER_PART), true, "The header text is not correct");
+        assertEquals(javaScriptAlertsPage.isCorrectH3HeadingDisplayed(JSAlertsData.H3_HEADING), true, "The h3 heading is not correctly displayed");
+        assertEquals(javaScriptAlertsPage.isCorrectParagraphDisplayed(JSAlertsData.PARAGRAPH), true, "The paragraph is not correctly displayed");
+        assertEquals(javaScriptAlertsPage.getButtonsAmount(), JSAlertsData.BUTTONS_AMOUNT, "The button amount is wrong");
+        assertEquals(javaScriptAlertsPage.isCorrectAlertButtonDisplayed(JSAlertsData.ALERT_BUTTON), true, "The alert button is not correctly displayed");
+        assertEquals(javaScriptAlertsPage.isCorrectConfirmButtonDisplayed(JSAlertsData.CONFIRM_BUTTON), true, "The confirm button is not correctly displayed");
+        assertEquals(javaScriptAlertsPage.isCorrectPromptButtonDisplayed(JSAlertsData.PROMPT_BUTTON), true, "The prompt button is not correctly displayed");
+        assertEquals(javaScriptAlertsPage.isCorrectH4HeadingDisplayed(JSAlertsData.H4_HEADING), true, "The h4 heading is not correctly displayed");
+        footerAssertions.generalFooterAssertions(javaScriptAlertsPage.getFooter());
+    }
+
+    @Test
+    public void TC48VerifyJSAlert() {
+        javaScriptAlertsPage.clickOnJavaScriptAlert();
+        javaScriptAlertsPage.waitUntilPopupOpened();
+        Alert alert = driver.switchTo().alert();
+        assertEquals(alert.getText(), JSAlertsData.POPUP_ALERT_TEXT, "The alert pop-up text is not correctly displayed");
+        Allure.step("Click on the OK button");
+        alert.accept();
+        assertEquals(javaScriptAlertsPage.getResultMessage(), JSAlertsData.ALERT_RESULT_MSG, "The result message for alert is not correctly displayed");
+    }
+
+    @Test
+    public void TC49VerifyJSConfirm() {
+        javaScriptAlertsPage.clickOnJavaScriptConfirm();
+        javaScriptAlertsPage.waitUntilPopupOpened();
+        Alert confirm = driver.switchTo().alert();
+        assertEquals(confirm.getText(), JSAlertsData.POPUP_CONFIRM_TEXT, "The confirm pop-up text is not correctly displayed");
+        Allure.step("Click on the OK button");
+        confirm.accept();
+        assertEquals(javaScriptAlertsPage.getResultMessage(), JSAlertsData.CONFIRM_POSITIVE_RESULT_MSG, "The result message for confirm is not correctly displayed");
+        javaScriptAlertsPage.clickOnJavaScriptConfirm();
+        javaScriptAlertsPage.waitUntilPopupOpened();
+        assertEquals(confirm.getText(), JSAlertsData.POPUP_CONFIRM_TEXT, "The confirm pop-up text is not correctly displayed");
+        Allure.step("Click on the Cancel button");
+        confirm.dismiss();
+        assertEquals(javaScriptAlertsPage.getResultMessage(), JSAlertsData.CONFIRM_NEGATIVE_MSG, "The result message for confirm is not correctly displayed");
+    }
+
+    @Test
+    public void TC50VerifyJSPrompt() {
+        javaScriptAlertsPage.clickOnJavaScriptPrompt();
+        javaScriptAlertsPage.waitUntilPopupOpened();
+        Alert prompt = driver.switchTo().alert();
+        assertEquals(prompt.getText(), JSAlertsData.POPUP_PROMPT_TEXT, "The prompt pop-up text is not correctly displayed");
+        Allure.step("Enter value into the Input field");
+        prompt.sendKeys(JSAlertsData.PROMPT_INPUT_VALUE);
+        Allure.step("Click on the OK button");
+        prompt.accept();
+        assertEquals(javaScriptAlertsPage.getResultMessage(), JSAlertsData.PART_OR_PROMPT_RESULT_MSG + " " + JSAlertsData.PROMPT_INPUT_VALUE, "The result message for prompt is not correctly displayed");
+        javaScriptAlertsPage.clickOnJavaScriptPrompt();
+        javaScriptAlertsPage.waitUntilPopupOpened();
+        assertEquals(prompt.getText(), JSAlertsData.POPUP_PROMPT_TEXT, "The prompt pop-up text is not correctly displayed");
+        Allure.step("Click on the Cancel button");
+        prompt.dismiss();
+        assertEquals(javaScriptAlertsPage.getResultMessage(), JSAlertsData.PROMPT_RESULT_NULL, "The result message for prompt is not correctly displayed");
+    }
+}

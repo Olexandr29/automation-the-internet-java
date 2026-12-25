@@ -223,6 +223,25 @@ public abstract class BasePage {
                 && (getElementText(locator).equals(expectedResult));
     }
 
+    public String getPseudoElementContent(By locator, String pseudo_element) {
+        WebElement element = find(locator);
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+        String content = (String) js.executeScript(
+                """
+                        return window.getComputedStyle(
+                        arguments[0], arguments[1]
+                        ).content;
+                        """,
+                element,
+                pseudo_element
+        );
+        if (content != null && content.startsWith("\"")
+                && content.endsWith("\"")) {
+            content = content.substring(1, content.length() - 1);
+        }
+        return content;
+    }
+
 
 }
 
