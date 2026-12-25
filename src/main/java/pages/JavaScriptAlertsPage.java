@@ -95,6 +95,10 @@ public class JavaScriptAlertsPage extends BasePage {
         clickElement(confirmBtnLocator, "Confirm button");
     }
 
+    public void clickOnJavaScriptPrompt() {
+        clickElement(promptBtnLocator, "Prompt button");
+    }
+
     public Alert waitUntilPopupOpened() {
        return wait.until(ExpectedConditions.alertIsPresent());
     }
@@ -102,6 +106,8 @@ public class JavaScriptAlertsPage extends BasePage {
     public String getResultMessage() {
         return getElementText(resultLocator);
     }
+
+
 
 
 

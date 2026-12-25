@@ -20,9 +20,14 @@ public class JSAlertsData {
         H4_HEADING = "Result:",
         POPUP_ALERT_TEXT = "I am a JS Alert",
         POPUP_CONFIRM_TEXT = "I am a JS Confirm",
+        POPUP_PROMPT_TEXT = "I am a JS prompt",
         ALERT_RESULT_MSG = "You successfully clicked an alert",
         CONFIRM_POSITIVE_RESULT_MSG = "You clicked: Ok",
-        CONFIRM_NEGATIVE_MSG = "You clicked: Cancel";
+        CONFIRM_NEGATIVE_MSG = "You clicked: Cancel",
+        PROMPT_INPUT_VALUE = "Hello",
+        PART_OR_PROMPT_RESULT_MSG = "You entered:",
+        PROMPT_RESULT_NULL = "You entered: null";
+
 
 
 
