@@ -46,7 +46,7 @@ public class HomePage extends  BasePage {
     }
 
     public JavaScriptAlertsPage openJavaScriptAlertPage() {
-        clickElement(javaScriptAlertsLink, "JavaScript Alerts Link");
+        clickElement(javaScriptAlertsLink);
         return new JavaScriptAlertsPage(driver);
     }
 

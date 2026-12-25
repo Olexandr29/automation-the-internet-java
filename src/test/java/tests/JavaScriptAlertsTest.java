@@ -46,6 +46,7 @@ public class JavaScriptAlertsTest extends BaseTest {
         javaScriptAlertsPage.waitUntilPopupOpened();
         Alert alert = driver.switchTo().alert();
         assertEquals(alert.getText(), JSAlertsData.POPUP_ALERT_TEXT, "The alert pop-up text is not correctly displayed");
+        Allure.step("Click on the OK button");
         alert.accept();
         assertEquals(javaScriptAlertsPage.getResultMessage(), JSAlertsData.ALERT_RESULT_MSG, "The result message for alert is not correctly displayed");
     }
@@ -56,11 +57,13 @@ public class JavaScriptAlertsTest extends BaseTest {
         javaScriptAlertsPage.waitUntilPopupOpened();
         Alert confirm = driver.switchTo().alert();
         assertEquals(confirm.getText(), JSAlertsData.POPUP_CONFIRM_TEXT, "The confirm pop-up text is not correctly displayed");
+        Allure.step("Click on the OK button");
         confirm.accept();
         assertEquals(javaScriptAlertsPage.getResultMessage(), JSAlertsData.CONFIRM_POSITIVE_RESULT_MSG, "The result message for confirm is not correctly displayed");
         javaScriptAlertsPage.clickOnJavaScriptConfirm();
         javaScriptAlertsPage.waitUntilPopupOpened();
         assertEquals(confirm.getText(), JSAlertsData.POPUP_CONFIRM_TEXT, "The confirm pop-up text is not correctly displayed");
+        Allure.step("Click on the Cancel button");
         confirm.dismiss();
         assertEquals(javaScriptAlertsPage.getResultMessage(), JSAlertsData.CONFIRM_NEGATIVE_MSG, "The result message for confirm is not correctly displayed");
     }
@@ -71,12 +74,15 @@ public class JavaScriptAlertsTest extends BaseTest {
         javaScriptAlertsPage.waitUntilPopupOpened();
         Alert prompt = driver.switchTo().alert();
         assertEquals(prompt.getText(), JSAlertsData.POPUP_PROMPT_TEXT, "The prompt pop-up text is not correctly displayed");
+        Allure.step("Enter value into the Input field");
         prompt.sendKeys(JSAlertsData.PROMPT_INPUT_VALUE);
+        Allure.step("Click on the OK button");
         prompt.accept();
         assertEquals(javaScriptAlertsPage.getResultMessage(), JSAlertsData.PART_OR_PROMPT_RESULT_MSG + " " + JSAlertsData.PROMPT_INPUT_VALUE, "The result message for prompt is not correctly displayed");
         javaScriptAlertsPage.clickOnJavaScriptPrompt();
         javaScriptAlertsPage.waitUntilPopupOpened();
         assertEquals(prompt.getText(), JSAlertsData.POPUP_PROMPT_TEXT, "The prompt pop-up text is not correctly displayed");
+        Allure.step("Click on the Cancel button");
         prompt.dismiss();
         assertEquals(javaScriptAlertsPage.getResultMessage(), JSAlertsData.PROMPT_RESULT_NULL, "The result message for prompt is not correctly displayed");
     }
