@@ -91,6 +91,10 @@ public class JavaScriptAlertsPage extends BasePage {
         clickElement(alertBtnLocator, "Alert button");
     }
 
+    public void clickOnJavaScriptConfirm() {
+        clickElement(confirmBtnLocator, "Confirm button");
+    }
+
     public Alert waitUntilPopupOpened() {
        return wait.until(ExpectedConditions.alertIsPresent());
     }

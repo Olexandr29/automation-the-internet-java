@@ -49,4 +49,23 @@ public class JavaScriptAlertsTest extends BaseTest {
         alert.accept();
         assertEquals(javaScriptAlertsPage.getResultMessage(), JSAlertsData.ALERT_RESULT_MSG, "The result message for alert is not correctly displayed");
     }
+
+    @Test
+    public void TC49VerifyJSConfirm() {
+        javaScriptAlertsPage.clickOnJavaScriptConfirm();
+        javaScriptAlertsPage.waitUntilPopupOpened();
+        Alert confirm = driver.switchTo().alert();
+        assertEquals(confirm.getText(), JSAlertsData.POPUP_CONFIRM_TEXT, "The confirm pop-up text is not correctly displayed");
+        confirm.accept();
+        assertEquals(javaScriptAlertsPage.getResultMessage(), JSAlertsData.CONFIRM_POSITIVE_RESULT_MSG, "The result message for confirm is not correctly displayed");
+        javaScriptAlertsPage.clickOnJavaScriptConfirm();
+        javaScriptAlertsPage.waitUntilPopupOpened();
+        assertEquals(confirm.getText(), JSAlertsData.POPUP_CONFIRM_TEXT, "The confirm pop-up text is not correctly displayed");
+        confirm.dismiss();
+        assertEquals(javaScriptAlertsPage.getResultMessage(), JSAlertsData.CONFIRM_NEGATIVE_MSG, "The result message for confirm is not correctly displayed");
+
+
+
+
+    }
 }
