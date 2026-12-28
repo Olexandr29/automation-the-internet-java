@@ -40,6 +40,7 @@ jobs:
         with:
           distribution: "temurin"
           java-version: "21"
+          cache: maven
 
       - name: Run tests via Maven with integrated Allure
         run: mvn clean test
