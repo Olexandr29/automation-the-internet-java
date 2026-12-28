@@ -1,10 +1,7 @@
 package pages;
 
 import components.FooterComponent;
-import org.openqa.selenium.Alert;
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
 import java.util.List;
@@ -106,6 +103,53 @@ public class JavaScriptAlertsPage extends BasePage {
     public String getResultMessage() {
         return getElementText(resultLocator);
     }
+
+    public void focusAlertBtn() {
+        WebElement alertBtn = find(alertBtnLocator);
+        focusElement(alertBtn);
+    }
+
+    public boolean isAlertBtnFocused() {
+        WebElement alertBtn = find(alertBtnLocator);
+        return isElementActive(alertBtn);
+    }
+
+    public void pressEnterOnAlertBtn() {
+        pressKey(Keys.ENTER, alertBtnLocator, "Alert button");
+    }
+
+    public void focusConfirmBtn() {
+        WebElement confirmBtn = find(confirmBtnLocator);
+        focusElement(confirmBtn);
+    }
+
+    public boolean isConfirmBtnFocused() {
+        WebElement confirmBtn = find(confirmBtnLocator);
+        return isElementActive(confirmBtn);
+    }
+
+    public void pressSpaceOnConfirmBtn() {
+        pressKey(Keys.SPACE, confirmBtnLocator, "Confirm button");
+    }
+
+    public void focusPromptButton() {
+        WebElement promptBtn = find(promptBtnLocator);
+        focusElement(promptBtn);
+    }
+
+    public boolean isPromptBtnFocused() {
+        WebElement promptBtn = find(promptBtnLocator);
+        return isElementActive(promptBtn);
+    }
+
+    public void pressEnterOnPromptBtn() {
+        pressKey(Keys.ENTER, promptBtnLocator, "Prompt button");
+    }
+
+
+
+
+
 
 
 

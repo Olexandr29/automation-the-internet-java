@@ -122,5 +122,48 @@ public class JavaScriptAlertsTest extends BaseTest {
         TC47VerifyJavaScriptAlertsInitialPageContent();
     }
 
+    @Test
+    public void TC52VerifyThePossibillityUsingKeyboard() {
+        Allure.step("Focus the Alert button");
+        javaScriptAlertsPage.focusAlertBtn();
+        assertEquals(javaScriptAlertsPage.isAlertBtnFocused(), true, "The alert button is not focused");
+
+        javaScriptAlertsPage.pressEnterOnAlertBtn();
+        javaScriptAlertsPage.waitUntilPopupOpened();
+        Alert alert = driver.switchTo().alert();
+        assertEquals(alert.getText(), JSAlertsData.POPUP_ALERT_TEXT, "The alert pop-up text is not correctly displayed");
+
+        Allure.step("Click on the OK button");
+        alert.accept();
+        assertEquals(javaScriptAlertsPage.getResultMessage(), JSAlertsData.ALERT_RESULT_MSG, "The result message for alert is not correctly displayed");
+
+        Allure.step("Focus the Confirm button");
+        javaScriptAlertsPage.focusConfirmBtn();
+        assertEquals(javaScriptAlertsPage.isConfirmBtnFocused(), true, "The confirm button is not focused");
+
+        javaScriptAlertsPage.pressSpaceOnConfirmBtn();
+        javaScriptAlertsPage.waitUntilPopupOpened();
+        Alert confirm = driver.switchTo().alert();
+        assertEquals(confirm.getText(), JSAlertsData.POPUP_CONFIRM_TEXT, "The confirm pop-up text is not correctly displayed");
+
+        Allure.step("Click on the OK button");
+        confirm.accept();
+        assertEquals(javaScriptAlertsPage.getResultMessage(), JSAlertsData.CONFIRM_POSITIVE_RESULT_MSG, "The result message for confirm is not correctly displayed");
+
+        Allure.step("Focus the Prompt button");
+        javaScriptAlertsPage.focusPromptButton();
+        assertEquals(javaScriptAlertsPage.isPromptBtnFocused(), true, "The prompt button is not focused");
+
+        javaScriptAlertsPage.pressEnterOnPromptBtn();
+        javaScriptAlertsPage.waitUntilPopupOpened();
+        Alert prompt = driver.switchTo().alert();
+        assertEquals(prompt.getText(), JSAlertsData.POPUP_PROMPT_TEXT, "The prompt pop-up text is not correctly displayed");
+
+        Allure.step("Click on the Cancel button");
+        prompt.dismiss();
+        assertEquals(javaScriptAlertsPage.getResultMessage(), JSAlertsData.PROMPT_RESULT_NULL, "The result message for prompt is not correctly displayed");
+    }
+
+
 
 }
