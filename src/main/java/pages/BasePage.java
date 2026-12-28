@@ -91,6 +91,10 @@ public abstract class BasePage {
         return text;
     }
 
+    protected String getElementTextContent(By locator) {
+        return find(locator).getDomProperty("textContent");
+    }
+
     protected boolean isVisible(By locator, String elementName) {
         String description = String.format("Observe the %s visibility", elementName);
         try {

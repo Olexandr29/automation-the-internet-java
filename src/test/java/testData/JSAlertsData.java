@@ -1,6 +1,7 @@
 package testData;
 
 import config.Config;
+import org.testng.annotations.DataProvider;
 
 public class JSAlertsData {
     private JSAlertsData() {
@@ -26,15 +27,33 @@ public class JSAlertsData {
         CONFIRM_NEGATIVE_MSG = "You clicked: Cancel",
         INPUT_TEXT_MIXED_CASE = "Hello",
         INPUT_NUMBERS = "123",
-        INPUT_TEXT_SPECIAL_CHAR_AT_START = "$And40",
         PART_OR_PROMPT_RESULT_MSG = "You entered:",
         PROMPT_RESULT_NULL = "You entered: null";
 
 
-
-
     public static final int
         BUTTONS_AMOUNT = 3;
+
+
+    public static final Object[][] PROMPT_INPUT_VALUES = {
+        {"", "TC53 - Verify JS Prompt input field with Empty input"},
+        {"   ", "TC54 - Verify JS Prompt input field with Whitespace only"},
+        {"  Hello", "TC55 - Verify JS Prompt input field with Leading spaces"}, {"Hello  ", "TC56 - Verify JS Prompt input field with Trailing spaces"},
+        {"1234567890", "TC57 - Verify JS Prompt input field with Numbers"},
+        {"!@#$%^&*()_+", "TC58 - Verify JS Prompt input field with Special characters"},
+        {"Hello World", "TC59 - Verify JS Prompt input field with Latin characters"},
+        {"Привіт, всім!", "TC60 - Verify JS Prompt input field with Cyrillic characters"},
+        {"Test123! Привіт", "TC61 - Verify JS Prompt input field with Mixed characters"},
+        {"a", "TC62 - Verify JS Prompt input field with Short input"},
+        {"A".repeat(100), "TC63 - Verify JS Prompt input field with Long input"},
+        {"<script>alert('xss')</script>", "TC64 - Verify JS Prompt input field with XSS payload"}
+    };
+
+    @DataProvider(name = "Prompt input values")
+    public static Object[][] getPromptInputValues() {
+        return PROMPT_INPUT_VALUES;
+    }
+
 
 
 }

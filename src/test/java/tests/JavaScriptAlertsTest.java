@@ -7,7 +7,6 @@ import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 import pages.JavaScriptAlertsPage;
 import testData.JSAlertsData;
-
 import static config.Config.BASE_URL;
 import static org.testng.Assert.*;
 
@@ -164,6 +163,23 @@ public class JavaScriptAlertsTest extends BaseTest {
         assertEquals(javaScriptAlertsPage.getResultMessage(), JSAlertsData.PROMPT_RESULT_NULL, "The result message for prompt is not correctly displayed");
     }
 
+    @Test(dataProvider = "Prompt input values", dataProviderClass = JSAlertsData.class)
+    public void verifyJSPromptInputFieldWithDifferentInputValues(String inputValue, String testTitle) {
+        Allure.parameter("Test Case", testTitle);
+
+        javaScriptAlertsPage.clickOnJavaScriptPrompt();
+        javaScriptAlertsPage.waitUntilPopupOpened();
+        Alert prompt = driver.switchTo().alert();
+        assertEquals(prompt.getText(), JSAlertsData.POPUP_PROMPT_TEXT, "The prompt pop-up text is wrong");
+
+        Allure.step("Enter value into the Input field");
+        prompt.sendKeys(inputValue);
+        Allure.step("Click on the OK button");
+        prompt.accept();
+        assertEquals(javaScriptAlertsPage.getResultMessage(),
+                JSAlertsData.PART_OR_PROMPT_RESULT_MSG + " " + inputValue,
+                "The result message for prompt is not correctly displayed");
+    }
 
 
 }

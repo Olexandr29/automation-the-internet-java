@@ -101,7 +101,8 @@ public class JavaScriptAlertsPage extends BasePage {
     }
 
     public String getResultMessage() {
-        return getElementText(resultLocator);
+        return getElementTextContent(resultLocator);
+//                getElementText(resultLocator);
     }
 
     public void focusAlertBtn() {
