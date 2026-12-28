@@ -24,7 +24,9 @@ public class JSAlertsData {
         ALERT_RESULT_MSG = "You successfully clicked an alert",
         CONFIRM_POSITIVE_RESULT_MSG = "You clicked: Ok",
         CONFIRM_NEGATIVE_MSG = "You clicked: Cancel",
-        PROMPT_INPUT_VALUE = "Hello",
+        INPUT_TEXT_MIXED_CASE = "Hello",
+        INPUT_NUMBERS = "123",
+        INPUT_TEXT_SPECIAL_CHAR_AT_START = "$And40",
         PART_OR_PROMPT_RESULT_MSG = "You entered:",
         PROMPT_RESULT_NULL = "You entered: null";
 
