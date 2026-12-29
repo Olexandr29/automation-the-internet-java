@@ -2,6 +2,8 @@ package tests;
 
 import assertions.FooterAssertions;
 import io.qameta.allure.Allure;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Step;
 import org.openqa.selenium.Alert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
@@ -10,7 +12,8 @@ import testData.JSAlertsData;
 import static config.Config.BASE_URL;
 import static org.testng.Assert.*;
 
-
+@Test(groups = {"regression"})
+@Feature("JavaScript Alerts")
 public class JavaScriptAlertsTest extends BaseTest {
 
     private JavaScriptAlertsPage javaScriptAlertsPage;
@@ -21,7 +24,7 @@ public class JavaScriptAlertsTest extends BaseTest {
         javaScriptAlertsPage = homePage.openJavaScriptAlertPage();
     }
 
-    @Test
+    @Test(groups = {"smoke"})
     public void TC47VerifyJavaScriptAlertsInitialPageContent() {
         assertEquals(driver.getCurrentUrl(), JSAlertsData.JAVASCRIPT_ALERTS_URL, "The URL is wrong");
         assertEquals(javaScriptAlertsPage.isPageLoaded(), true, "The JavaScript Alerts page should be loaded successfully and the document readyState should be complete");
@@ -39,7 +42,7 @@ public class JavaScriptAlertsTest extends BaseTest {
         footerAssertions.generalFooterAssertions(javaScriptAlertsPage.getFooter());
     }
 
-    @Test
+    @Test(groups = {"smoke"})
     public void TC48VerifyJSAlert() {
         javaScriptAlertsPage.clickOnJavaScriptAlert();
         javaScriptAlertsPage.waitUntilPopupOpened();
@@ -50,7 +53,7 @@ public class JavaScriptAlertsTest extends BaseTest {
         assertEquals(javaScriptAlertsPage.getResultMessage(), JSAlertsData.ALERT_RESULT_MSG, "The result message for alert is not correctly displayed");
     }
 
-    @Test
+    @Test(groups = {"smoke"})
     public void TC49VerifyJSConfirm() {
         javaScriptAlertsPage.clickOnJavaScriptConfirm();
         javaScriptAlertsPage.waitUntilPopupOpened();
@@ -67,7 +70,7 @@ public class JavaScriptAlertsTest extends BaseTest {
         assertEquals(javaScriptAlertsPage.getResultMessage(), JSAlertsData.CONFIRM_NEGATIVE_MSG, "The result message for confirm is not correctly displayed");
     }
 
-    @Test
+    @Test(groups = {"smoke"})
     public void TC50VerifyJSPrompt() {
         javaScriptAlertsPage.clickOnJavaScriptPrompt();
         javaScriptAlertsPage.waitUntilPopupOpened();
@@ -163,8 +166,8 @@ public class JavaScriptAlertsTest extends BaseTest {
         assertEquals(javaScriptAlertsPage.getResultMessage(), JSAlertsData.PROMPT_RESULT_NULL, "The result message for prompt is not correctly displayed");
     }
 
-    @Test(dataProvider = "Prompt input values", dataProviderClass = JSAlertsData.class)
-    public void verifyJSPromptInputFieldWithDifferentInputValues(String inputValue, String testTitle) {
+    @Test(dataProvider = "Prompt input values", dataProviderClass = JSAlertsData.class, groups = {"smoke"})
+        public void verifyJSPromptInputFieldWithDifferentInputValues(String inputValue, String testTitle) {
         Allure.parameter("Test Case", testTitle);
 
         javaScriptAlertsPage.clickOnJavaScriptPrompt();
