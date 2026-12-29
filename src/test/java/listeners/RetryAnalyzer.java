@@ -10,16 +10,11 @@ public class RetryAnalyzer implements IRetryAnalyzer {
 
     @Override
     public boolean retry(ITestResult result) {
-        System.out.println("RetryAnalyzer called for: "
-                + result.getName());
 
         if(retryCount < MAX_RETRY_COUNT) {
             retryCount++;
-            System.out.println("Retry attempt: " + retryCount);
-
             return true;
         }
-        System.out.println("Maximum retry attempts reached");
 
         return false;
     }
