@@ -96,7 +96,7 @@ public class JavaScriptAlertsTest extends BaseTest {
         alert.dismiss();
         assertEquals(javaScriptAlertsPage.getResultMessage(), JSAlertsData.ALERT_RESULT_MSG, "The alert result message is wrong");
         javaScriptAlertsPage.refreshPage();
-        TC47VerifyJavaScriptAlertsInitialPageContent();
+        assertEquals(javaScriptAlertsPage.getInitialResultText(), JSAlertsData.INITIAL_RESULT_MESSAGE, "The alert result message is wrong");
 
         javaScriptAlertsPage.clickOnJavaScriptConfirm();
         javaScriptAlertsPage.waitUntilPopupOpened();
@@ -106,7 +106,7 @@ public class JavaScriptAlertsTest extends BaseTest {
         confirm.accept();
         assertEquals(javaScriptAlertsPage.getResultMessage(), JSAlertsData.CONFIRM_POSITIVE_RESULT_MSG, "The result message for confirm is not correctly displayed");
         javaScriptAlertsPage.refreshPage();
-        TC47VerifyJavaScriptAlertsInitialPageContent();
+        assertEquals(javaScriptAlertsPage.getInitialResultText(), JSAlertsData.INITIAL_RESULT_MESSAGE, "The alert result message is wrong");
 
         javaScriptAlertsPage.clickOnJavaScriptPrompt();
         javaScriptAlertsPage.waitUntilPopupOpened();
@@ -118,8 +118,8 @@ public class JavaScriptAlertsTest extends BaseTest {
         prompt.accept();
         assertEquals(javaScriptAlertsPage.getResultMessage(), JSAlertsData.PART_OR_PROMPT_RESULT_MSG + " " + JSAlertsData.INPUT_NUMBERS, "The result message for prompt is not correctly displayed");
         javaScriptAlertsPage.refreshPage();
-        TC47VerifyJavaScriptAlertsInitialPageContent();
-    }
+        assertEquals(javaScriptAlertsPage.getInitialResultText(), JSAlertsData.INITIAL_RESULT_MESSAGE, "The alert result message is wrong");
+ }
 
     @Test
     public void TC52VerifyThePossibillityUsingKeyboard() {

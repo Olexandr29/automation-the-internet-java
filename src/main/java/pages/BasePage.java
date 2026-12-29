@@ -91,6 +91,10 @@ public abstract class BasePage {
         return text;
     }
 
+    protected String getElementTextWithoutWait(By locator) {
+        return driver.findElement(locator).getText();
+    }
+
     protected String getElementTextContent(By locator) {
         return find(locator).getDomProperty("textContent");
     }

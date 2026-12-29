@@ -19,6 +19,7 @@ public class JSAlertsData {
         CONFIRM_BUTTON = "Click for JS Confirm",
         PROMPT_BUTTON = "Click for JS Prompt",
         H4_HEADING = "Result:",
+        INITIAL_RESULT_MESSAGE = "",
         POPUP_ALERT_TEXT = "I am a JS Alert",
         POPUP_CONFIRM_TEXT = "I am a JS Confirm",
         POPUP_PROMPT_TEXT = "I am a JS prompt",
