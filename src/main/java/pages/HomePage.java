@@ -10,6 +10,7 @@ public class HomePage extends  BasePage {
     private final By checkboxLink = By.linkText("Checkboxes");
     private final By brokenImagesLink = By.linkText("Broken Images");
     private final By dynamicControlsLink = By.linkText("Dynamic Controls");
+    private final By javaScriptAlertsLink = By.linkText("JavaScript Alerts");
 
     public HomePage(WebDriver driver) {
         super(driver);
@@ -42,6 +43,11 @@ public class HomePage extends  BasePage {
 
     public boolean isDropdownLinkVisible() {
         return isVisible(dropdownLink, "the Dropdown link");
+    }
+
+    public JavaScriptAlertsPage openJavaScriptAlertPage() {
+        clickElement(javaScriptAlertsLink);
+        return new JavaScriptAlertsPage(driver);
     }
 
 }

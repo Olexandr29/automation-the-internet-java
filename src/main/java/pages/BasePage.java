@@ -91,6 +91,14 @@ public abstract class BasePage {
         return text;
     }
 
+    protected String getElementTextWithoutWait(By locator) {
+        return driver.findElement(locator).getText();
+    }
+
+    protected String getElementTextContent(By locator) {
+        return find(locator).getDomProperty("textContent");
+    }
+
     protected boolean isVisible(By locator, String elementName) {
         String description = String.format("Observe the %s visibility", elementName);
         try {
@@ -221,6 +229,25 @@ public abstract class BasePage {
     public boolean isCorrectElementDisplayed(By locator, String expectedResult) {
         return (isVisible(locator))
                 && (getElementText(locator).equals(expectedResult));
+    }
+
+    public String getPseudoElementContent(By locator, String pseudo_element) {
+        WebElement element = find(locator);
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+        String content = (String) js.executeScript(
+                """
+                        return window.getComputedStyle(
+                        arguments[0], arguments[1]
+                        ).content;
+                        """,
+                element,
+                pseudo_element
+        );
+        if (content != null && content.startsWith("\"")
+                && content.endsWith("\"")) {
+            content = content.substring(1, content.length() - 1);
+        }
+        return content;
     }
 
 
