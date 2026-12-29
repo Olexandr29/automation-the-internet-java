@@ -93,7 +93,9 @@
                     <properties>
                         <property>
                             <name>listener</name>
-                            <value>listeners.ScreenshotListener</value>
+                            <value>
+                                listeners.ScreenshotListener,
+                                listeners.RetryAnnotationTransformer                            </value>
                         </property>
                     </properties>
 
